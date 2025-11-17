@@ -1,0 +1,17 @@
+For mean and std
+
+Core Dice: 0.638
+Core IoU: 0.613
+Core HD95: 73.698
+Edema Dice: 0.700
+Edema IoU: 0.622
+Edema HD95: 40.399
+
+
+Core Dice: 0.633
+Core IoU: 0.608
+Core HD95: 66.180
+Edema Dice: 0.642
+Edema IoU: 0.574
+Edema HD95: 57.288
+

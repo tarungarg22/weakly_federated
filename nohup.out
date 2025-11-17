@@ -1,0 +1,25 @@
+Process with PID 396547 is still running.
+Traceback (most recent call last):
+  File "/home/tarun/weakly_federated/shedular.py", line 66, in <module>
+    main()
+  File "/home/tarun/weakly_federated/shedular.py", line 64, in main
+    time.sleep(CHECK_INTERVAL)
+KeyboardInterrupt
+Process with PID 396547 is still running.
+Traceback (most recent call last):
+  File "/home/tarun/weakly_federated/shedular.py", line 66, in <module>
+    main()
+  File "/home/tarun/weakly_federated/shedular.py", line 64, in main
+    time.sleep(CHECK_INTERVAL)
+KeyboardInterrupt
+Process with PID 396547 is still running.
+Process with PID 396547 is still running.
+Process with PID 396547 is still running.
+Process with PID 396547 is still running.
+Process with PID 396547 is still running.
+Process with PID 396547 is not running. Waiting 10 minutes before launching scripts...
+Process with PID 396547 is still not running. Running the scripts now.
+Started /home/tarun/weakly_federated/run_statistical_prototype_experiments.sh with output redirected to /home/tarun/weakly_federated/nohups/exp_4/cnet_binary_20251110_232014.log
+Started /home/tarun/weakly_federated/run_multiclass_statistical_prototype_experiments.sh with output redirected to /home/tarun/weakly_federated/nohups/exp_4/cnet_multi_20251110_232014.log
+Scripts launched. Scheduler will exit in 60 seconds...
+Exiting scheduler.

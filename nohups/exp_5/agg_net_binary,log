@@ -1,0 +1,2674 @@
+==========================================
+Aggregation Network Statistical Prototype Experiments
+==========================================
+Base Path: /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg
+==========================================
+
+AggNet Exp 3: Histogram Prototypes
+================================================================================
+Loading pretrained models (one-time operation)...
+================================================================================
+Model from scratch
+Model restore from /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_5/stat_proto_exp3_histogram/20_13_6_4_/_personalized_unet_client_4.pth
+Loaded pretrained binary classifier for client 4
+Loaded pretrained binary modality model for client 4
+Model from scratch
+Model restore from /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_5/stat_proto_exp3_histogram/20_13_6_4_/_personalized_unet_client_6.pth
+Loaded pretrained binary classifier for client 6
+Loaded pretrained binary modality model for client 6
+Model from scratch
+Model restore from /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_5/stat_proto_exp3_histogram/20_13_6_4_/_personalized_unet_client_13.pth
+Loaded pretrained binary classifier for client 13
+Loaded pretrained binary modality model for client 13
+Model from scratch
+Model restore from /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_5/stat_proto_exp3_histogram/20_13_6_4_/_personalized_unet_client_20.pth
+Loaded pretrained binary classifier for client 20
+Loaded pretrained binary modality model for client 20
+================================================================================
+Client 4 using modalities: ['flair']
+Client 4 using modalities: ['flair']
+Client 6 using modalities: ['flair', 't1ce']
+Client 6 using modalities: ['flair', 't1ce']
+Client 13 using modalities: ['t1ce', 't2']
+Client 13 using modalities: ['t1ce', 't2']
+Client 20 using modalities: ['flair', 't2']
+Client 20 using modalities: ['flair', 't2']
+
+============================================================
+Round 1/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.1137, Align Loss: 1.5181
+Client 4 - Val Loss: 0.0335
+New best model for client 4!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_4.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_4.pth
+
+Training Client 6...
+Client 6 - Agg Loss: 0.1207, Align Loss: 1.3427
+Client 6 - Val Loss: 0.0287
+New best model for client 6!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_6.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_6.pth
+
+Training Client 13...
+Client 13 - Agg Loss: 0.1091, Align Loss: 1.1828
+Client 13 - Val Loss: 0.0676
+New best model for client 13!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_13.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_13.pth
+
+Training Client 20...
+Client 20 - Agg Loss: 0.1231, Align Loss: 1.3001
+Client 20 - Val Loss: 0.1467
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 0
+Saved modality model and alignment loss for client 4 at round 0
+Saved modality model and alignment loss for client 6 at round 0
+Saved modality model and alignment loss for client 13 at round 0
+Saved modality model and alignment loss for client 20 at round 0
+
+============================================================
+Round 2/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0963, Align Loss: 1.3783
+Client 4 - Val Loss: 0.0220
+New best model for client 4!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_4.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_4.pth
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0868, Align Loss: 1.5682
+Client 6 - Val Loss: 0.0365
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0951, Align Loss: 1.3479
+Client 13 - Val Loss: 0.0710
+
+Training Client 20...
+Client 20 - Agg Loss: 0.1041, Align Loss: 1.1802
+Client 20 - Val Loss: 0.0744
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 3/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0858, Align Loss: 1.2740
+Client 4 - Val Loss: 0.0229
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0749, Align Loss: 1.6717
+Client 6 - Val Loss: 0.0312
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0890, Align Loss: 1.3907
+Client 13 - Val Loss: 0.0480
+New best model for client 13!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_13.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_13.pth
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0867, Align Loss: 1.3556
+Client 20 - Val Loss: 0.0734
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 4/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0832, Align Loss: 1.1861
+Client 4 - Val Loss: 0.0215
+New best model for client 4!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_4.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_4.pth
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0693, Align Loss: 1.6098
+Client 6 - Val Loss: 0.0319
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0836, Align Loss: 1.4009
+Client 13 - Val Loss: 0.0780
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0831, Align Loss: 1.2684
+Client 20 - Val Loss: 0.0594
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 5/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0789, Align Loss: 0.9493
+Client 4 - Val Loss: 0.0183
+New best model for client 4!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_4.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_4.pth
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0711, Align Loss: 1.4400
+Client 6 - Val Loss: 0.0242
+New best model for client 6!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_6.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_6.pth
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0799, Align Loss: 1.2380
+Client 13 - Val Loss: 0.0504
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0730, Align Loss: 1.0335
+Client 20 - Val Loss: 0.0555
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 6/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0761, Align Loss: 0.8698
+Client 4 - Val Loss: 0.0193
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0648, Align Loss: 1.2480
+Client 6 - Val Loss: 0.0331
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0816, Align Loss: 1.1349
+Client 13 - Val Loss: 0.0302
+New best model for client 13!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_13.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_13.pth
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0759, Align Loss: 0.9064
+Client 20 - Val Loss: 0.2872
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 5
+Saved modality model and alignment loss for client 4 at round 5
+Saved modality model and alignment loss for client 6 at round 5
+Saved modality model and alignment loss for client 13 at round 5
+Saved modality model and alignment loss for client 20 at round 5
+
+============================================================
+Round 7/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0747, Align Loss: 0.7578
+Client 4 - Val Loss: 0.0195
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0660, Align Loss: 1.0745
+Client 6 - Val Loss: 0.0244
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0789, Align Loss: 0.9578
+Client 13 - Val Loss: 0.0421
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0722, Align Loss: 0.7169
+Client 20 - Val Loss: 0.0386
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 8/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0759, Align Loss: 0.6503
+Client 4 - Val Loss: 0.0185
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0593, Align Loss: 0.8691
+Client 6 - Val Loss: 0.0208
+New best model for client 6!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_6.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_6.pth
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0777, Align Loss: 0.7606
+Client 13 - Val Loss: 0.0468
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0662, Align Loss: 0.5444
+Client 20 - Val Loss: 0.0466
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 9/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0742, Align Loss: 0.5829
+Client 4 - Val Loss: 0.0229
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0569, Align Loss: 0.7375
+Client 6 - Val Loss: 0.0245
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0784, Align Loss: 0.7367
+Client 13 - Val Loss: 0.0459
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0692, Align Loss: 0.3946
+Client 20 - Val Loss: 0.0522
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 10/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0733, Align Loss: 0.5226
+Client 4 - Val Loss: 0.0183
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0603, Align Loss: 0.6056
+Client 6 - Val Loss: 0.0212
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0767, Align Loss: 0.6011
+Client 13 - Val Loss: 0.0598
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0588, Align Loss: 0.3802
+Client 20 - Val Loss: 0.0505
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 11/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0722, Align Loss: 0.4138
+Client 4 - Val Loss: 0.0149
+New best model for client 4!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_4.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_4.pth
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0581, Align Loss: 0.4837
+Client 6 - Val Loss: 0.0251
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0790, Align Loss: 0.5594
+Client 13 - Val Loss: 0.0455
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0549, Align Loss: 0.2948
+Client 20 - Val Loss: 0.0337
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 10
+Saved modality model and alignment loss for client 4 at round 10
+Saved modality model and alignment loss for client 6 at round 10
+Saved modality model and alignment loss for client 13 at round 10
+Saved modality model and alignment loss for client 20 at round 10
+Removed old scoring checkpoint from round 0
+Removed old modality checkpoint for client 4 from round 0
+Removed old modality checkpoint for client 6 from round 0
+Removed old modality checkpoint for client 13 from round 0
+Removed old modality checkpoint for client 20 from round 0
+
+============================================================
+Round 12/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0725, Align Loss: 0.3310
+Client 4 - Val Loss: 0.0155
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0531, Align Loss: 0.4623
+Client 6 - Val Loss: 0.0237
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0758, Align Loss: 0.4520
+Client 13 - Val Loss: 0.0564
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0525, Align Loss: 0.2861
+Client 20 - Val Loss: 0.0430
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 13/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0720, Align Loss: 0.2630
+Client 4 - Val Loss: 0.0171
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0544, Align Loss: 0.3989
+Client 6 - Val Loss: 0.0240
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0741, Align Loss: 0.3794
+Client 13 - Val Loss: 0.0377
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0503, Align Loss: 0.2942
+Client 20 - Val Loss: 0.0509
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 14/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0710, Align Loss: 0.2358
+Client 4 - Val Loss: 0.0169
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0512, Align Loss: 0.3693
+Client 6 - Val Loss: 0.0214
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0766, Align Loss: 0.3457
+Client 13 - Val Loss: 0.0469
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0522, Align Loss: 0.2813
+Client 20 - Val Loss: 0.0287
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 15/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0705, Align Loss: 0.1846
+Client 4 - Val Loss: 0.0194
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0517, Align Loss: 0.3361
+Client 6 - Val Loss: 0.0217
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0741, Align Loss: 0.3247
+Client 13 - Val Loss: 0.0388
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0470, Align Loss: 0.2768
+Client 20 - Val Loss: 0.0441
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 16/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0706, Align Loss: 0.1670
+Client 4 - Val Loss: 0.0222
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0518, Align Loss: 0.3041
+Client 6 - Val Loss: 0.0179
+New best model for client 6!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_6.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_6.pth
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0778, Align Loss: 0.3242
+Client 13 - Val Loss: 0.0741
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0476, Align Loss: 0.2588
+Client 20 - Val Loss: 0.0458
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 15
+Saved modality model and alignment loss for client 4 at round 15
+Saved modality model and alignment loss for client 6 at round 15
+Saved modality model and alignment loss for client 13 at round 15
+Saved modality model and alignment loss for client 20 at round 15
+Removed old scoring checkpoint from round 5
+Removed old modality checkpoint for client 4 from round 5
+Removed old modality checkpoint for client 6 from round 5
+Removed old modality checkpoint for client 13 from round 5
+Removed old modality checkpoint for client 20 from round 5
+
+============================================================
+Round 17/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0707, Align Loss: 0.1747
+Client 4 - Val Loss: 0.0177
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0511, Align Loss: 0.2975
+Client 6 - Val Loss: 0.0303
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0750, Align Loss: 0.2892
+Client 13 - Val Loss: 0.0607
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0506, Align Loss: 0.2665
+Client 20 - Val Loss: 0.0438
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 18/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0705, Align Loss: 0.1321
+Client 4 - Val Loss: 0.0174
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0516, Align Loss: 0.2529
+Client 6 - Val Loss: 0.0183
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0728, Align Loss: 0.2336
+Client 13 - Val Loss: 0.0412
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0473, Align Loss: 0.2353
+Client 20 - Val Loss: 0.0271
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 19/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0702, Align Loss: 0.1422
+Client 4 - Val Loss: 0.0146
+New best model for client 4!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_4.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_4.pth
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0490, Align Loss: 0.2361
+Client 6 - Val Loss: 0.0223
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0737, Align Loss: 0.2478
+Client 13 - Val Loss: 0.0387
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0463, Align Loss: 0.2454
+Client 20 - Val Loss: 0.0275
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 20/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0702, Align Loss: 0.1243
+Client 4 - Val Loss: 0.0186
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0498, Align Loss: 0.2423
+Client 6 - Val Loss: 0.0174
+New best model for client 6!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_6.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_6.pth
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0734, Align Loss: 0.2335
+Client 13 - Val Loss: 0.0409
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0471, Align Loss: 0.2270
+Client 20 - Val Loss: 0.0266
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 21/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0691, Align Loss: 0.1186
+Client 4 - Val Loss: 0.0147
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0458, Align Loss: 0.2266
+Client 6 - Val Loss: 0.0214
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0729, Align Loss: 0.2079
+Client 13 - Val Loss: 0.0310
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0467, Align Loss: 0.2253
+Client 20 - Val Loss: 0.0268
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 20
+Saved modality model and alignment loss for client 4 at round 20
+Saved modality model and alignment loss for client 6 at round 20
+Saved modality model and alignment loss for client 13 at round 20
+Saved modality model and alignment loss for client 20 at round 20
+Removed old scoring checkpoint from round 10
+Removed old modality checkpoint for client 4 from round 10
+Removed old modality checkpoint for client 6 from round 10
+Removed old modality checkpoint for client 13 from round 10
+Removed old modality checkpoint for client 20 from round 10
+
+============================================================
+Round 22/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0690, Align Loss: 0.1296
+Client 4 - Val Loss: 0.0189
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0497, Align Loss: 0.2169
+Client 6 - Val Loss: 0.0168
+New best model for client 6!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_6.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_6.pth
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0713, Align Loss: 0.2215
+Client 13 - Val Loss: 0.0351
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0449, Align Loss: 0.2229
+Client 20 - Val Loss: 0.0190
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 23/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0678, Align Loss: 0.1147
+Client 4 - Val Loss: 0.0159
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0471, Align Loss: 0.2172
+Client 6 - Val Loss: 0.0266
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0729, Align Loss: 0.2333
+Client 13 - Val Loss: 0.0473
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0439, Align Loss: 0.2094
+Client 20 - Val Loss: 0.0293
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 24/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0684, Align Loss: 0.1146
+Client 4 - Val Loss: 0.0152
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0487, Align Loss: 0.2062
+Client 6 - Val Loss: 0.0230
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0712, Align Loss: 0.2104
+Client 13 - Val Loss: 0.0427
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0428, Align Loss: 0.2103
+Client 20 - Val Loss: 0.0337
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 25/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0681, Align Loss: 0.1485
+Client 4 - Val Loss: 0.0185
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0465, Align Loss: 0.2045
+Client 6 - Val Loss: 0.0203
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0736, Align Loss: 0.2044
+Client 13 - Val Loss: 0.0396
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0427, Align Loss: 0.2413
+Client 20 - Val Loss: 0.0317
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 26/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0668, Align Loss: 0.1170
+Client 4 - Val Loss: 0.0142
+New best model for client 4!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_4.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_4.pth
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0462, Align Loss: 0.2125
+Client 6 - Val Loss: 0.0180
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0704, Align Loss: 0.1778
+Client 13 - Val Loss: 0.0290
+New best model for client 13!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_13.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_13.pth
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0422, Align Loss: 0.2124
+Client 20 - Val Loss: 0.0218
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 25
+Saved modality model and alignment loss for client 4 at round 25
+Saved modality model and alignment loss for client 6 at round 25
+Saved modality model and alignment loss for client 13 at round 25
+Saved modality model and alignment loss for client 20 at round 25
+Removed old scoring checkpoint from round 15
+Removed old modality checkpoint for client 4 from round 15
+Removed old modality checkpoint for client 6 from round 15
+Removed old modality checkpoint for client 13 from round 15
+Removed old modality checkpoint for client 20 from round 15
+
+============================================================
+Round 27/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0673, Align Loss: 0.1338
+Client 4 - Val Loss: 0.0163
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0437, Align Loss: 0.2016
+Client 6 - Val Loss: 0.0168
+New best model for client 6!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_6.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_6.pth
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0693, Align Loss: 0.1753
+Client 13 - Val Loss: 0.0358
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0431, Align Loss: 0.2247
+Client 20 - Val Loss: 0.0231
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 28/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0667, Align Loss: 0.1304
+Client 4 - Val Loss: 0.0166
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0426, Align Loss: 0.1965
+Client 6 - Val Loss: 0.0144
+New best model for client 6!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_6.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_6.pth
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0707, Align Loss: 0.1847
+Client 13 - Val Loss: 0.0331
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0417, Align Loss: 0.2355
+Client 20 - Val Loss: 0.0412
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 29/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0677, Align Loss: 0.1363
+Client 4 - Val Loss: 0.0166
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0438, Align Loss: 0.2014
+Client 6 - Val Loss: 0.0170
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0680, Align Loss: 0.1581
+Client 13 - Val Loss: 0.0499
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0409, Align Loss: 0.2357
+Client 20 - Val Loss: 0.0207
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 30/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0676, Align Loss: 0.1266
+Client 4 - Val Loss: 0.0164
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0422, Align Loss: 0.1854
+Client 6 - Val Loss: 0.0258
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0675, Align Loss: 0.1410
+Client 13 - Val Loss: 0.0363
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0414, Align Loss: 0.2213
+Client 20 - Val Loss: 0.0352
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 31/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0718, Align Loss: 0.1713
+Client 4 - Val Loss: 0.0167
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0441, Align Loss: 0.1870
+Client 6 - Val Loss: 0.0201
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0665, Align Loss: 0.1316
+Client 13 - Val Loss: 0.0415
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0393, Align Loss: 0.2226
+Client 20 - Val Loss: 0.0194
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 30
+Saved modality model and alignment loss for client 4 at round 30
+Saved modality model and alignment loss for client 6 at round 30
+Saved modality model and alignment loss for client 13 at round 30
+Saved modality model and alignment loss for client 20 at round 30
+Removed old scoring checkpoint from round 20
+Removed old modality checkpoint for client 4 from round 20
+Removed old modality checkpoint for client 6 from round 20
+Removed old modality checkpoint for client 13 from round 20
+Removed old modality checkpoint for client 20 from round 20
+
+============================================================
+Round 32/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0677, Align Loss: 0.1521
+Client 4 - Val Loss: 0.0189
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0410, Align Loss: 0.1716
+Client 6 - Val Loss: 0.0228
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0666, Align Loss: 0.1187
+Client 13 - Val Loss: 0.0405
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0436, Align Loss: 0.2182
+Client 20 - Val Loss: 0.0248
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 33/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0668, Align Loss: 0.1520
+Client 4 - Val Loss: 0.0179
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0398, Align Loss: 0.1819
+Client 6 - Val Loss: 0.0226
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0673, Align Loss: 0.1159
+Client 13 - Val Loss: 0.0316
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0401, Align Loss: 0.2476
+Client 20 - Val Loss: 0.0386
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 34/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0683, Align Loss: 0.1299
+Client 4 - Val Loss: 0.0154
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0464, Align Loss: 0.1838
+Client 6 - Val Loss: 0.0224
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0665, Align Loss: 0.1285
+Client 13 - Val Loss: 0.0400
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0401, Align Loss: 0.2417
+Client 20 - Val Loss: 0.0181
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 35/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0666, Align Loss: 0.1361
+Client 4 - Val Loss: 0.0153
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0398, Align Loss: 0.1703
+Client 6 - Val Loss: 0.0194
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0655, Align Loss: 0.1177
+Client 13 - Val Loss: 0.0336
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0393, Align Loss: 0.2227
+Client 20 - Val Loss: 0.0224
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 36/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0662, Align Loss: 0.1509
+Client 4 - Val Loss: 0.0173
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0423, Align Loss: 0.1752
+Client 6 - Val Loss: 0.0219
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0657, Align Loss: 0.1277
+Client 13 - Val Loss: 0.0380
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0387, Align Loss: 0.2237
+Client 20 - Val Loss: 0.0315
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 35
+Saved modality model and alignment loss for client 4 at round 35
+Saved modality model and alignment loss for client 6 at round 35
+Saved modality model and alignment loss for client 13 at round 35
+Saved modality model and alignment loss for client 20 at round 35
+Removed old scoring checkpoint from round 25
+Removed old modality checkpoint for client 4 from round 25
+Removed old modality checkpoint for client 6 from round 25
+Removed old modality checkpoint for client 13 from round 25
+Removed old modality checkpoint for client 20 from round 25
+
+============================================================
+Round 37/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0682, Align Loss: 0.1703
+Client 4 - Val Loss: 0.0179
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0420, Align Loss: 0.1666
+Client 6 - Val Loss: 0.0199
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0665, Align Loss: 0.1236
+Client 13 - Val Loss: 0.0281
+New best model for client 13!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_13.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_13.pth
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0385, Align Loss: 0.2036
+Client 20 - Val Loss: 0.0224
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 38/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0675, Align Loss: 0.1412
+Client 4 - Val Loss: 0.0151
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0387, Align Loss: 0.1632
+Client 6 - Val Loss: 0.0178
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0650, Align Loss: 0.1217
+Client 13 - Val Loss: 0.0624
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0401, Align Loss: 0.2043
+Client 20 - Val Loss: 0.0303
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 39/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0664, Align Loss: 0.1560
+Client 4 - Val Loss: 0.0207
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0389, Align Loss: 0.1585
+Client 6 - Val Loss: 0.0162
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0653, Align Loss: 0.1222
+Client 13 - Val Loss: 0.0239
+New best model for client 13!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_13.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_13.pth
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0386, Align Loss: 0.2145
+Client 20 - Val Loss: 0.0150
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 40/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0672, Align Loss: 0.1552
+Client 4 - Val Loss: 0.0172
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0405, Align Loss: 0.1558
+Client 6 - Val Loss: 0.0144
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0647, Align Loss: 0.1249
+Client 13 - Val Loss: 0.0261
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0375, Align Loss: 0.2160
+Client 20 - Val Loss: 0.0177
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 41/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0652, Align Loss: 0.1616
+Client 4 - Val Loss: 0.0158
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0380, Align Loss: 0.1572
+Client 6 - Val Loss: 0.0214
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0653, Align Loss: 0.1323
+Client 13 - Val Loss: 0.0231
+New best model for client 13!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_13.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_13.pth
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0382, Align Loss: 0.1850
+Client 20 - Val Loss: 0.0174
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 40
+Saved modality model and alignment loss for client 4 at round 40
+Saved modality model and alignment loss for client 6 at round 40
+Saved modality model and alignment loss for client 13 at round 40
+Saved modality model and alignment loss for client 20 at round 40
+Removed old scoring checkpoint from round 30
+Removed old modality checkpoint for client 4 from round 30
+Removed old modality checkpoint for client 6 from round 30
+Removed old modality checkpoint for client 13 from round 30
+Removed old modality checkpoint for client 20 from round 30
+
+============================================================
+Round 42/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0655, Align Loss: 0.1524
+Client 4 - Val Loss: 0.0154
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0390, Align Loss: 0.1552
+Client 6 - Val Loss: 0.0161
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0630, Align Loss: 0.1110
+Client 13 - Val Loss: 0.0373
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0357, Align Loss: 0.2104
+Client 20 - Val Loss: 0.0224
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 43/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0650, Align Loss: 0.1633
+Client 4 - Val Loss: 0.0149
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0395, Align Loss: 0.1510
+Client 6 - Val Loss: 0.0145
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0636, Align Loss: 0.1066
+Client 13 - Val Loss: 0.0269
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0385, Align Loss: 0.2111
+Client 20 - Val Loss: 0.0208
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 44/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0657, Align Loss: 0.1823
+Client 4 - Val Loss: 0.0167
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0387, Align Loss: 0.1520
+Client 6 - Val Loss: 0.0120
+New best model for client 6!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_6.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_6.pth
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0629, Align Loss: 0.1108
+Client 13 - Val Loss: 0.0251
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0388, Align Loss: 0.1992
+Client 20 - Val Loss: 0.0316
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 45/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0643, Align Loss: 0.1584
+Client 4 - Val Loss: 0.0170
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0371, Align Loss: 0.1549
+Client 6 - Val Loss: 0.0136
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0626, Align Loss: 0.1117
+Client 13 - Val Loss: 0.0262
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0390, Align Loss: 0.2064
+Client 20 - Val Loss: 0.0271
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 46/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0658, Align Loss: 0.1589
+Client 4 - Val Loss: 0.0149
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0363, Align Loss: 0.1602
+Client 6 - Val Loss: 0.0156
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0602, Align Loss: 0.1060
+Client 13 - Val Loss: 0.0208
+New best model for client 13!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_13.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_13.pth
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0371, Align Loss: 0.2090
+Client 20 - Val Loss: 0.0144
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 45
+Saved modality model and alignment loss for client 4 at round 45
+Saved modality model and alignment loss for client 6 at round 45
+Saved modality model and alignment loss for client 13 at round 45
+Saved modality model and alignment loss for client 20 at round 45
+Removed old scoring checkpoint from round 35
+Removed old modality checkpoint for client 4 from round 35
+Removed old modality checkpoint for client 6 from round 35
+Removed old modality checkpoint for client 13 from round 35
+Removed old modality checkpoint for client 20 from round 35
+
+============================================================
+Round 47/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0639, Align Loss: 0.1796
+Client 4 - Val Loss: 0.0181
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0387, Align Loss: 0.1513
+Client 6 - Val Loss: 0.0168
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0631, Align Loss: 0.1507
+Client 13 - Val Loss: 0.0219
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0376, Align Loss: 0.1869
+Client 20 - Val Loss: 0.0138
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 48/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0642, Align Loss: 0.1498
+Client 4 - Val Loss: 0.0171
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0357, Align Loss: 0.1532
+Client 6 - Val Loss: 0.0193
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0612, Align Loss: 0.1131
+Client 13 - Val Loss: 0.0294
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0353, Align Loss: 0.2097
+Client 20 - Val Loss: 0.0128
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 49/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0651, Align Loss: 0.1614
+Client 4 - Val Loss: 0.0209
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0371, Align Loss: 0.1582
+Client 6 - Val Loss: 0.0209
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0639, Align Loss: 0.1234
+Client 13 - Val Loss: 0.0266
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0364, Align Loss: 0.1960
+Client 20 - Val Loss: 0.0142
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 50/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0697, Align Loss: 0.1688
+Client 4 - Val Loss: 0.0147
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0370, Align Loss: 0.1488
+Client 6 - Val Loss: 0.0144
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0600, Align Loss: 0.1099
+Client 13 - Val Loss: 0.0213
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0362, Align Loss: 0.1931
+Client 20 - Val Loss: 0.0138
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 51/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0648, Align Loss: 0.1463
+Client 4 - Val Loss: 0.0174
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0356, Align Loss: 0.1458
+Client 6 - Val Loss: 0.0173
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0574, Align Loss: 0.1183
+Client 13 - Val Loss: 0.0297
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0376, Align Loss: 0.1969
+Client 20 - Val Loss: 0.0180
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 50
+Saved modality model and alignment loss for client 4 at round 50
+Saved modality model and alignment loss for client 6 at round 50
+Saved modality model and alignment loss for client 13 at round 50
+Saved modality model and alignment loss for client 20 at round 50
+Removed old scoring checkpoint from round 40
+Removed old modality checkpoint for client 4 from round 40
+Removed old modality checkpoint for client 6 from round 40
+Removed old modality checkpoint for client 13 from round 40
+Removed old modality checkpoint for client 20 from round 40
+
+============================================================
+Round 52/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0668, Align Loss: 0.1708
+Client 4 - Val Loss: 0.0167
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0388, Align Loss: 0.1327
+Client 6 - Val Loss: 0.0155
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0578, Align Loss: 0.1196
+Client 13 - Val Loss: 0.0282
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0368, Align Loss: 0.1991
+Client 20 - Val Loss: 0.0291
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 53/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0648, Align Loss: 0.1715
+Client 4 - Val Loss: 0.0176
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0360, Align Loss: 0.1409
+Client 6 - Val Loss: 0.0136
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0578, Align Loss: 0.1303
+Client 13 - Val Loss: 0.0180
+New best model for client 13!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_13.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_13.pth
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0372, Align Loss: 0.1931
+Client 20 - Val Loss: 0.0159
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 54/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0643, Align Loss: 0.1633
+Client 4 - Val Loss: 0.0173
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0389, Align Loss: 0.1416
+Client 6 - Val Loss: 0.0158
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0588, Align Loss: 0.1364
+Client 13 - Val Loss: 0.0333
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0354, Align Loss: 0.1805
+Client 20 - Val Loss: 0.0126
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 55/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0636, Align Loss: 0.1744
+Client 4 - Val Loss: 0.0156
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0378, Align Loss: 0.1664
+Client 6 - Val Loss: 0.0195
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0593, Align Loss: 0.1310
+Client 13 - Val Loss: 0.0281
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0370, Align Loss: 0.1769
+Client 20 - Val Loss: 0.0195
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 56/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0644, Align Loss: 0.1604
+Client 4 - Val Loss: 0.0179
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0363, Align Loss: 0.1432
+Client 6 - Val Loss: 0.0148
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0607, Align Loss: 0.1243
+Client 13 - Val Loss: 0.0192
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0370, Align Loss: 0.1754
+Client 20 - Val Loss: 0.0145
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 55
+Saved modality model and alignment loss for client 4 at round 55
+Saved modality model and alignment loss for client 6 at round 55
+Saved modality model and alignment loss for client 13 at round 55
+Saved modality model and alignment loss for client 20 at round 55
+Removed old scoring checkpoint from round 45
+Removed old modality checkpoint for client 4 from round 45
+Removed old modality checkpoint for client 6 from round 45
+Removed old modality checkpoint for client 13 from round 45
+Removed old modality checkpoint for client 20 from round 45
+
+============================================================
+Round 57/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0663, Align Loss: 0.1970
+Client 4 - Val Loss: 0.0147
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0349, Align Loss: 0.1355
+Client 6 - Val Loss: 0.0184
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0568, Align Loss: 0.1232
+Client 13 - Val Loss: 0.0320
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0345, Align Loss: 0.1747
+Client 20 - Val Loss: 0.0165
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 58/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0647, Align Loss: 0.1662
+Client 4 - Val Loss: 0.0154
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0357, Align Loss: 0.1482
+Client 6 - Val Loss: 0.0245
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0568, Align Loss: 0.1294
+Client 13 - Val Loss: 0.0207
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0353, Align Loss: 0.1806
+Client 20 - Val Loss: 0.0167
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 59/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0632, Align Loss: 0.1730
+Client 4 - Val Loss: 0.0158
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0353, Align Loss: 0.1325
+Client 6 - Val Loss: 0.0166
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0561, Align Loss: 0.1242
+Client 13 - Val Loss: 0.0176
+New best model for client 13!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_13.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_13.pth
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0346, Align Loss: 0.1799
+Client 20 - Val Loss: 0.0149
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 60/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0647, Align Loss: 0.2047
+Client 4 - Val Loss: 0.0144
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0345, Align Loss: 0.1285
+Client 6 - Val Loss: 0.0203
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0551, Align Loss: 0.1277
+Client 13 - Val Loss: 0.0268
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0348, Align Loss: 0.1909
+Client 20 - Val Loss: 0.0208
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 61/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0659, Align Loss: 0.2169
+Client 4 - Val Loss: 0.0160
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0349, Align Loss: 0.1322
+Client 6 - Val Loss: 0.0235
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0572, Align Loss: 0.1340
+Client 13 - Val Loss: 0.0219
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0342, Align Loss: 0.1896
+Client 20 - Val Loss: 0.0236
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 60
+Saved modality model and alignment loss for client 4 at round 60
+Saved modality model and alignment loss for client 6 at round 60
+Saved modality model and alignment loss for client 13 at round 60
+Saved modality model and alignment loss for client 20 at round 60
+Removed old scoring checkpoint from round 50
+Removed old modality checkpoint for client 4 from round 50
+Removed old modality checkpoint for client 6 from round 50
+Removed old modality checkpoint for client 13 from round 50
+Removed old modality checkpoint for client 20 from round 50
+
+============================================================
+Round 62/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0637, Align Loss: 0.2009
+Client 4 - Val Loss: 0.0149
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0363, Align Loss: 0.1417
+Client 6 - Val Loss: 0.0223
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0581, Align Loss: 0.1264
+Client 13 - Val Loss: 0.0268
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0349, Align Loss: 0.1792
+Client 20 - Val Loss: 0.0176
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 63/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0639, Align Loss: 0.1858
+Client 4 - Val Loss: 0.0198
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0346, Align Loss: 0.1384
+Client 6 - Val Loss: 0.0162
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0622, Align Loss: 0.1640
+Client 13 - Val Loss: 0.0241
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0338, Align Loss: 0.1780
+Client 20 - Val Loss: 0.0183
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 64/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0640, Align Loss: 0.1886
+Client 4 - Val Loss: 0.0155
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0338, Align Loss: 0.1487
+Client 6 - Val Loss: 0.0157
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0559, Align Loss: 0.1344
+Client 13 - Val Loss: 0.0207
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0331, Align Loss: 0.1795
+Client 20 - Val Loss: 0.0201
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 65/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0642, Align Loss: 0.2045
+Client 4 - Val Loss: 0.0152
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0379, Align Loss: 0.1369
+Client 6 - Val Loss: 0.0148
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0547, Align Loss: 0.1333
+Client 13 - Val Loss: 0.0223
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0334, Align Loss: 0.1779
+Client 20 - Val Loss: 0.0107
+New best model for client 20!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_20.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_20.pth
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 66/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0643, Align Loss: 0.1928
+Client 4 - Val Loss: 0.0184
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0343, Align Loss: 0.1339
+Client 6 - Val Loss: 0.0184
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0544, Align Loss: 0.1263
+Client 13 - Val Loss: 0.0281
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0332, Align Loss: 0.1748
+Client 20 - Val Loss: 0.0127
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 65
+Saved modality model and alignment loss for client 4 at round 65
+Saved modality model and alignment loss for client 6 at round 65
+Saved modality model and alignment loss for client 13 at round 65
+Saved modality model and alignment loss for client 20 at round 65
+Removed old scoring checkpoint from round 55
+Removed old modality checkpoint for client 4 from round 55
+Removed old modality checkpoint for client 6 from round 55
+Removed old modality checkpoint for client 13 from round 55
+Removed old modality checkpoint for client 20 from round 55
+
+============================================================
+Round 67/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0673, Align Loss: 0.2580
+Client 4 - Val Loss: 0.0139
+New best model for client 4!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_4.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_4.pth
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0335, Align Loss: 0.1321
+Client 6 - Val Loss: 0.0159
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0580, Align Loss: 0.1333
+Client 13 - Val Loss: 0.0228
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0325, Align Loss: 0.1687
+Client 20 - Val Loss: 0.0149
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 68/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0651, Align Loss: 0.1733
+Client 4 - Val Loss: 0.0187
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0341, Align Loss: 0.1427
+Client 6 - Val Loss: 0.0140
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0575, Align Loss: 0.1551
+Client 13 - Val Loss: 0.0252
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0335, Align Loss: 0.1741
+Client 20 - Val Loss: 0.0225
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 69/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0642, Align Loss: 0.1845
+Client 4 - Val Loss: 0.0207
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0379, Align Loss: 0.1526
+Client 6 - Val Loss: 0.0183
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0605, Align Loss: 0.1545
+Client 13 - Val Loss: 0.0231
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0329, Align Loss: 0.1821
+Client 20 - Val Loss: 0.0119
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 70/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0649, Align Loss: 0.1937
+Client 4 - Val Loss: 0.0148
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0342, Align Loss: 0.1337
+Client 6 - Val Loss: 0.0162
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0549, Align Loss: 0.1336
+Client 13 - Val Loss: 0.0266
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0330, Align Loss: 0.1804
+Client 20 - Val Loss: 0.0228
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 71/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0657, Align Loss: 0.1835
+Client 4 - Val Loss: 0.0150
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0343, Align Loss: 0.1392
+Client 6 - Val Loss: 0.0162
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0540, Align Loss: 0.1364
+Client 13 - Val Loss: 0.0395
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0335, Align Loss: 0.1690
+Client 20 - Val Loss: 0.0119
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 70
+Saved modality model and alignment loss for client 4 at round 70
+Saved modality model and alignment loss for client 6 at round 70
+Saved modality model and alignment loss for client 13 at round 70
+Saved modality model and alignment loss for client 20 at round 70
+Removed old scoring checkpoint from round 60
+Removed old modality checkpoint for client 4 from round 60
+Removed old modality checkpoint for client 6 from round 60
+Removed old modality checkpoint for client 13 from round 60
+Removed old modality checkpoint for client 20 from round 60
+
+============================================================
+Round 72/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0642, Align Loss: 0.1936
+Client 4 - Val Loss: 0.0166
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0344, Align Loss: 0.1356
+Client 6 - Val Loss: 0.0145
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0534, Align Loss: 0.1289
+Client 13 - Val Loss: 0.0413
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0324, Align Loss: 0.1788
+Client 20 - Val Loss: 0.0110
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 73/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0628, Align Loss: 0.1777
+Client 4 - Val Loss: 0.0163
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0336, Align Loss: 0.1367
+Client 6 - Val Loss: 0.0193
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0541, Align Loss: 0.1343
+Client 13 - Val Loss: 0.0202
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0328, Align Loss: 0.1802
+Client 20 - Val Loss: 0.0117
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 74/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0628, Align Loss: 0.1806
+Client 4 - Val Loss: 0.0142
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0327, Align Loss: 0.1299
+Client 6 - Val Loss: 0.0218
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0563, Align Loss: 0.1275
+Client 13 - Val Loss: 0.0193
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0338, Align Loss: 0.1874
+Client 20 - Val Loss: 0.0159
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 75/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0660, Align Loss: 0.1857
+Client 4 - Val Loss: 0.0141
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0327, Align Loss: 0.1309
+Client 6 - Val Loss: 0.0159
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0525, Align Loss: 0.1353
+Client 13 - Val Loss: 0.0201
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0320, Align Loss: 0.1760
+Client 20 - Val Loss: 0.0135
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 76/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0638, Align Loss: 0.2094
+Client 4 - Val Loss: 0.0146
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0347, Align Loss: 0.1263
+Client 6 - Val Loss: 0.0206
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0538, Align Loss: 0.1323
+Client 13 - Val Loss: 0.0305
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0323, Align Loss: 0.1804
+Client 20 - Val Loss: 0.0330
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 75
+Saved modality model and alignment loss for client 4 at round 75
+Saved modality model and alignment loss for client 6 at round 75
+Saved modality model and alignment loss for client 13 at round 75
+Saved modality model and alignment loss for client 20 at round 75
+Removed old scoring checkpoint from round 65
+Removed old modality checkpoint for client 4 from round 65
+Removed old modality checkpoint for client 6 from round 65
+Removed old modality checkpoint for client 13 from round 65
+Removed old modality checkpoint for client 20 from round 65
+
+============================================================
+Round 77/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0639, Align Loss: 0.1959
+Client 4 - Val Loss: 0.0143
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0338, Align Loss: 0.1344
+Client 6 - Val Loss: 0.0216
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0536, Align Loss: 0.1326
+Client 13 - Val Loss: 0.0282
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0342, Align Loss: 0.1752
+Client 20 - Val Loss: 0.0122
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 78/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0627, Align Loss: 0.1906
+Client 4 - Val Loss: 0.0147
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0327, Align Loss: 0.1293
+Client 6 - Val Loss: 0.0144
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0510, Align Loss: 0.1312
+Client 13 - Val Loss: 0.0258
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0318, Align Loss: 0.1800
+Client 20 - Val Loss: 0.0172
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 79/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0628, Align Loss: 0.2079
+Client 4 - Val Loss: 0.0148
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0343, Align Loss: 0.1178
+Client 6 - Val Loss: 0.0210
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0539, Align Loss: 0.1288
+Client 13 - Val Loss: 0.0273
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0329, Align Loss: 0.1787
+Client 20 - Val Loss: 0.0222
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 80/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0631, Align Loss: 0.2008
+Client 4 - Val Loss: 0.0148
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0334, Align Loss: 0.1279
+Client 6 - Val Loss: 0.0196
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0518, Align Loss: 0.1259
+Client 13 - Val Loss: 0.0212
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0336, Align Loss: 0.1806
+Client 20 - Val Loss: 0.0249
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 81/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0631, Align Loss: 0.1898
+Client 4 - Val Loss: 0.0166
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0334, Align Loss: 0.1282
+Client 6 - Val Loss: 0.0196
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0523, Align Loss: 0.1463
+Client 13 - Val Loss: 0.0287
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0338, Align Loss: 0.1757
+Client 20 - Val Loss: 0.0121
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 80
+Saved modality model and alignment loss for client 4 at round 80
+Saved modality model and alignment loss for client 6 at round 80
+Saved modality model and alignment loss for client 13 at round 80
+Saved modality model and alignment loss for client 20 at round 80
+Removed old scoring checkpoint from round 70
+Removed old modality checkpoint for client 4 from round 70
+Removed old modality checkpoint for client 6 from round 70
+Removed old modality checkpoint for client 13 from round 70
+Removed old modality checkpoint for client 20 from round 70
+
+============================================================
+Round 82/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0628, Align Loss: 0.2003
+Client 4 - Val Loss: 0.0148
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0315, Align Loss: 0.1248
+Client 6 - Val Loss: 0.0241
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0526, Align Loss: 0.1234
+Client 13 - Val Loss: 0.0198
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0334, Align Loss: 0.1790
+Client 20 - Val Loss: 0.0126
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 83/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0639, Align Loss: 0.2219
+Client 4 - Val Loss: 0.0177
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0312, Align Loss: 0.1390
+Client 6 - Val Loss: 0.0246
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0531, Align Loss: 0.1353
+Client 13 - Val Loss: 0.0321
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0314, Align Loss: 0.1762
+Client 20 - Val Loss: 0.0125
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 84/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0629, Align Loss: 0.1976
+Client 4 - Val Loss: 0.0189
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0325, Align Loss: 0.1285
+Client 6 - Val Loss: 0.0202
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0501, Align Loss: 0.1265
+Client 13 - Val Loss: 0.0217
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0309, Align Loss: 0.1812
+Client 20 - Val Loss: 0.0125
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 85/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0614, Align Loss: 0.2090
+Client 4 - Val Loss: 0.0147
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0329, Align Loss: 0.1211
+Client 6 - Val Loss: 0.0174
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0532, Align Loss: 0.1398
+Client 13 - Val Loss: 0.0264
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0326, Align Loss: 0.1649
+Client 20 - Val Loss: 0.0116
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 86/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0631, Align Loss: 0.2001
+Client 4 - Val Loss: 0.0157
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0330, Align Loss: 0.1321
+Client 6 - Val Loss: 0.0174
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0517, Align Loss: 0.1487
+Client 13 - Val Loss: 0.0202
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0312, Align Loss: 0.1721
+Client 20 - Val Loss: 0.0177
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 85
+Saved modality model and alignment loss for client 4 at round 85
+Saved modality model and alignment loss for client 6 at round 85
+Saved modality model and alignment loss for client 13 at round 85
+Saved modality model and alignment loss for client 20 at round 85
+Removed old scoring checkpoint from round 75
+Removed old modality checkpoint for client 4 from round 75
+Removed old modality checkpoint for client 6 from round 75
+Removed old modality checkpoint for client 13 from round 75
+Removed old modality checkpoint for client 20 from round 75
+
+============================================================
+Round 87/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0616, Align Loss: 0.2170
+Client 4 - Val Loss: 0.0155
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0312, Align Loss: 0.1219
+Client 6 - Val Loss: 0.0143
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0532, Align Loss: 0.1495
+Client 13 - Val Loss: 0.0250
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0325, Align Loss: 0.1733
+Client 20 - Val Loss: 0.0159
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 88/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0637, Align Loss: 0.2204
+Client 4 - Val Loss: 0.0147
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0319, Align Loss: 0.1174
+Client 6 - Val Loss: 0.0140
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0527, Align Loss: 0.1315
+Client 13 - Val Loss: 0.0271
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0321, Align Loss: 0.1660
+Client 20 - Val Loss: 0.0130
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 89/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0622, Align Loss: 0.2235
+Client 4 - Val Loss: 0.0166
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0309, Align Loss: 0.1210
+Client 6 - Val Loss: 0.0189
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0506, Align Loss: 0.1352
+Client 13 - Val Loss: 0.0205
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0311, Align Loss: 0.1735
+Client 20 - Val Loss: 0.0139
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 90/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0661, Align Loss: 0.2707
+Client 4 - Val Loss: 0.0185
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0313, Align Loss: 0.1186
+Client 6 - Val Loss: 0.0253
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0519, Align Loss: 0.1535
+Client 13 - Val Loss: 0.0335
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0320, Align Loss: 0.1691
+Client 20 - Val Loss: 0.0164
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 91/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0627, Align Loss: 0.2140
+Client 4 - Val Loss: 0.0168
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0334, Align Loss: 0.1312
+Client 6 - Val Loss: 0.0163
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0500, Align Loss: 0.1489
+Client 13 - Val Loss: 0.0214
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0314, Align Loss: 0.1775
+Client 20 - Val Loss: 0.0179
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 90
+Saved modality model and alignment loss for client 4 at round 90
+Saved modality model and alignment loss for client 6 at round 90
+Saved modality model and alignment loss for client 13 at round 90
+Saved modality model and alignment loss for client 20 at round 90
+Removed old scoring checkpoint from round 80
+Removed old modality checkpoint for client 4 from round 80
+Removed old modality checkpoint for client 6 from round 80
+Removed old modality checkpoint for client 13 from round 80
+Removed old modality checkpoint for client 20 from round 80
+
+============================================================
+Round 92/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0637, Align Loss: 0.2145
+Client 4 - Val Loss: 0.0182
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0323, Align Loss: 0.1239
+Client 6 - Val Loss: 0.0263
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0494, Align Loss: 0.1433
+Client 13 - Val Loss: 0.0245
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0325, Align Loss: 0.1873
+Client 20 - Val Loss: 0.0132
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 93/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0616, Align Loss: 0.2096
+Client 4 - Val Loss: 0.0134
+New best model for client 4!
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_scoring_client_4.pth
+Model saved at:  /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/tarun/fets_weakly_federated/model_weights/fedavg/agg_net_binary_personalization/exp_5/agg_net_stat_proto_exp3_histogram/20_13_6_4_/_personalized_modality_client_4.pth
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0324, Align Loss: 0.1193
+Client 6 - Val Loss: 0.0160
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0481, Align Loss: 0.1414
+Client 13 - Val Loss: 0.0254
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0318, Align Loss: 0.1887
+Client 20 - Val Loss: 0.0216
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 94/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0622, Align Loss: 0.2193
+Client 4 - Val Loss: 0.0162
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0322, Align Loss: 0.1272
+Client 6 - Val Loss: 0.0129
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0489, Align Loss: 0.1444
+Client 13 - Val Loss: 0.0387
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0297, Align Loss: 0.1860
+Client 20 - Val Loss: 0.0117
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 95/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0611, Align Loss: 0.2240
+Client 4 - Val Loss: 0.0180
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0311, Align Loss: 0.1184
+Client 6 - Val Loss: 0.0172
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0532, Align Loss: 0.1455
+Client 13 - Val Loss: 0.0184
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0303, Align Loss: 0.1854
+Client 20 - Val Loss: 0.0129
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 96/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0619, Align Loss: 0.2209
+Client 4 - Val Loss: 0.0188
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0308, Align Loss: 0.1118
+Client 6 - Val Loss: 0.0228
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0492, Align Loss: 0.1334
+Client 13 - Val Loss: 0.0320
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0320, Align Loss: 0.1939
+Client 20 - Val Loss: 0.0132
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+Saved global scoring model checkpoint at round 95
+Saved modality model and alignment loss for client 4 at round 95
+Saved modality model and alignment loss for client 6 at round 95
+Saved modality model and alignment loss for client 13 at round 95
+Saved modality model and alignment loss for client 20 at round 95
+Removed old scoring checkpoint from round 85
+Removed old modality checkpoint for client 4 from round 85
+Removed old modality checkpoint for client 6 from round 85
+Removed old modality checkpoint for client 13 from round 85
+Removed old modality checkpoint for client 20 from round 85
+
+============================================================
+Round 97/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0649, Align Loss: 0.2286
+Client 4 - Val Loss: 0.0164
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0298, Align Loss: 0.1208
+Client 6 - Val Loss: 0.0210
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0487, Align Loss: 0.1308
+Client 13 - Val Loss: 0.0230
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0309, Align Loss: 0.1841
+Client 20 - Val Loss: 0.0162
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 98/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0632, Align Loss: 0.2303
+Client 4 - Val Loss: 0.0164
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0319, Align Loss: 0.1123
+Client 6 - Val Loss: 0.0193
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0493, Align Loss: 0.1483
+Client 13 - Val Loss: 0.0207
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0301, Align Loss: 0.1834
+Client 20 - Val Loss: 0.0124
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 99/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0633, Align Loss: 0.2286
+Client 4 - Val Loss: 0.0165
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0309, Align Loss: 0.1121
+Client 6 - Val Loss: 0.0190
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0493, Align Loss: 0.1490
+Client 13 - Val Loss: 0.0265
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0297, Align Loss: 0.1828
+Client 20 - Val Loss: 0.0156
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+============================================================
+Round 100/100
+============================================================
+
+Training Client 4...
+Client 4 - Agg Loss: 0.0620, Align Loss: 0.2257
+Client 4 - Val Loss: 0.0182
+
+Training Client 6...
+Client 6 - Agg Loss: 0.0311, Align Loss: 0.1257
+Client 6 - Val Loss: 0.0169
+
+Training Client 13...
+Client 13 - Agg Loss: 0.0500, Align Loss: 0.1479
+Client 13 - Val Loss: 0.0209
+
+Training Client 20...
+Client 20 - Agg Loss: 0.0295, Align Loss: 0.1901
+Client 20 - Val Loss: 0.0148
+
+Aggregating models...
+Aggregated 1 statistical prototypes
+
+Training completed!
+Client 4 best val loss: 0.0134
+Client 6 best val loss: 0.0120
+Client 13 best val loss: 0.0176
+Client 20 best val loss: 0.0107
+
+
+==========================================
+Binary aggregation network experiments completed!
+==========================================

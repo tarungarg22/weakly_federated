@@ -1,0 +1,998 @@
+{
+  "experiment_name": "cnet_binary_personalization_exp_1",
+  "experiment_type": "Federated Learning with Personalized Local Modality Models",
+  "description": "Two-stage federated learning architecture for binary tumor classification. Each client has a personalized local modality model (SimpleUNet) that processes heterogeneous imaging modalities, followed by a shared global classifier (Res18_Classifier) that is aggregated via FedAvg. Local modality models remain client-specific and are NOT aggregated, enabling personalization to each client's unique modality configuration.",
+  
+  "architecture": {
+    "stage_1": "Local Modality Model (SimpleUNet, in_channels=3) - Client-specific, NOT aggregated",
+    "stage_2": "Global Classifier (Res18_Classifier, num_classes=1) - Shared across clients, aggregated via FedAvg",
+    "data_flow": "Input → Local Modality Model → Modality Features → Global UNet → Binary Prediction",
+    "loss_function": "BCEWithLogitsLoss with intermediate classifier (IC) weights [0.25, 0.5, 0.75, 1.0]"
+  },
+
+  "clients": {
+    "client_ids": [4, 6, 13, 20],
+    "client_4": {
+      "modalities": ["flair"],
+      "num_modalities": 1,
+      "description": "Single modality (flair only), replicated to 3 channels"
+    },
+    "client_6": {
+      "modalities": ["flair", "t1ce"],
+      "num_modalities": 2,
+      "description": "Two modalities (flair + t1ce), second channel duplicated"
+    },
+    "client_13": {
+      "modalities": ["t1ce", "t2"],
+      "num_modalities": 2,
+      "description": "Two modalities (t1ce + t2), second channel duplicated"
+    },
+    "client_20": {
+      "modalities": ["flair", "t2"],
+      "num_modalities": 2,
+      "description": "Two modalities (flair + t2), second channel duplicated"
+    }
+  },
+
+  "training_configuration": {
+    "num_rounds": 100,
+    "method": "FedAvg",
+    "epochs_per_client_per_round": 5,
+    "batch_size": 128,
+    "img_size": [224, 224],
+    "num_workers": 4,
+    "starting_lr": 0.001,
+    "optimizer": "Adam",
+    "weight_decay": 1e-5,
+    "patience": 20,
+    "temperature": 0.07,
+    "gpu": 0,
+    "random_seed": 42,
+    "checkpoint_interval": 5,
+    "checkpoint_retention": "Keeps last 2 checkpoints (removes checkpoints from 10 rounds ago)"
+  },
+
+  "data": {
+    "csv_path": "/home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv",
+    "dataset": "FeTS 2022",
+    "task": "binary",
+    "splits": ["train", "val", "test"],
+    "data_augmentation": {
+      "train": ["RandomResizedCrop", "RandomHorizontalFlip", "RandomRotation(90)", "RandomAffine(translate=0.1)"],
+      "val_test": ["CenterCrop"]
+    }
+  },
+
+  "model_save_paths": {
+    "base_directory": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/",
+    "client_subdirectory": "20_13_6_4_/",
+    "note": "The client_subdirectory is automatically created by concatenating client IDs in reverse order: 20_13_6_4_ for clients [4,6,13,20]",
+    
+    "global_unet_checkpoints": {
+      "pattern": "{base}20_13_6_4_/_unet_round_{round}_client_global.pth",
+      "description": "Saved every 5 rounds (round 5, 10, 15, ...). Note: filename starts with underscore",
+      "example": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_unet_round_5_client_global.pth"
+    },
+    
+    "local_modality_checkpoints": {
+      "pattern": "{base}20_13_6_4_/_modality_round_{round}_client_{client_id}.pth",
+      "description": "Client-specific modality models saved every 5 rounds. Note: filename starts with underscore",
+      "examples": [
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_modality_round_5_client_4.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_modality_round_5_client_6.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_modality_round_5_client_13.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_modality_round_5_client_20.pth"
+      ]
+    },
+    
+    "best_local_models": {
+      "unet_pattern": "{base}20_13_6_4_/_unet_client_{client_id}.pth",
+      "modality_pattern": "{base}20_13_6_4_/_modality_client_{client_id}.pth",
+      "description": "Best performing models per client (saved when validation improves on each client). Note: filename starts with underscore",
+      "examples": [
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_unet_client_4.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_unet_client_6.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_unet_client_13.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_unet_client_20.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_modality_client_4.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_modality_client_6.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_modality_client_13.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/_modality_client_20.pth"
+      ]
+    }
+  },
+
+  "checkpoint_loading": {
+    "resume_from_checkpoint": "Use --checkpoint {round_number} to resume",
+    "example": "--checkpoint 15 loads models from round 15",
+    "loads": [
+      "Global UNet from: _unet_round_{checkpoint}_client_global.pth",
+      "All local modality models from: _modality_round_{checkpoint}_client_{id}.pth"
+    ]
+  },
+
+  "aggregation_strategy": {
+    "global_unet": {
+      "method": "FedAvg (Federated Averaging)",
+      "weights": "Proportional to number of training samples per client",
+      "aggregated": true
+    },
+    "local_modality_models": {
+      "method": "None - Models remain client-specific",
+      "weights": "N/A",
+      "aggregated": false,
+      "rationale": "Personalized to each client's unique modality configuration"
+    }
+  },
+
+  "training_workflow": {
+    "per_round": [
+      "1. Each client receives a copy of the global UNet",
+      "2. Each client uses its own persistent local modality model",
+      "3. Both models trained together for 5 epochs with separate optimizers",
+      "4. Gradients backpropagate through both models (end-to-end)",
+      "5. Local modality model weights updated but NOT shared",
+      "6. Client UNet copies sent to server for aggregation",
+      "7. Server aggregates UNet weights using FedAvg",
+      "8. Updated global UNet distributed back to clients"
+    ],
+    "checkpoint_saving": [
+      "Every 5 rounds: Save global UNet and all local modality models",
+      "On improvement: Save best client-specific UNet and modality models",
+      "Auto-cleanup: Remove checkpoints from 10 rounds ago"
+    ]
+  },
+
+  "optimization": {
+    "unet_optimizer": {
+      "type": "Adam",
+      "lr": 0.001,
+      "weight_decay": 1e-5,
+      "parameters": "Global UNet classifier parameters"
+    },
+    "modality_optimizer": {
+      "type": "Adam", 
+      "lr": 0.001,
+      "weight_decay": 1e-5,
+      "parameters": "Local modality model parameters"
+    }
+  },
+
+  "evaluation": {
+    "metrics": ["Binary Accuracy", "ROC-AUC"],
+    "validation": "Each client validates on its own validation set",
+    "global_validation": "Average validation accuracy across all clients"
+  },
+
+  "key_features": [
+    "Heterogeneous modality support: Each client can have different imaging modalities",
+    "Two-stage architecture: Local feature extraction + Global classification",
+    "Personalized modality processing: Client-specific modality models not shared",
+    "Federated UNet: Shared classifier benefits from aggregated knowledge",
+    "End-to-end training: Gradients flow through both models",
+    "Privacy-preserving: Modality model weights never leave clients",
+    "Checkpoint recovery: Resume from any 5-round checkpoint"
+  ],
+
+  "command_to_run": "python /home/Tarun/weak_fed/personalized_models/train_federated_cnet_2nd_binary.py --method FedAvg --csv_path /home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv --clients \"[4,6,13,20]\" --num_rounds 100 --img_size \"[224]\" --batch_size 128 --num_workers 4 --temperature 0.07 --patience 20 --starting_lr 1e-3 --gpu 0 --save_dir /mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/",
+
+  "resume_command": "python /home/Tarun/weak_fed/personalized_models/train_federated_cnet_2nd_binary.py --method FedAvg --csv_path /home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv --clients \"[4,6,13,20]\" --num_rounds 100 --img_size \"[224]\" --batch_size 128 --num_workers 4 --temperature 0.07 --patience 20 --starting_lr 1e-3 --gpu 0 --save_dir /mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/ --checkpoint 15"
+}
+
+
+
+{"experiment_name": "cnet_multiclass_personalization_exp_2",
+  "experiment_type": "Federated Learning with Personalized Local Modality Models",
+  "description": "Two-stage federated learning architecture for multiclass tumor segmentation. Each client has a personalized local modality model (SimpleUNet) that processes heterogeneous imaging modalities, followed by a shared global classifier (Res18_Classifier) that is aggregated via FedAvg. Local modality models remain client-specific and are NOT aggregated, enabling personalization to each client's unique modality configuration. This experiment performs multiclass classification for tumor sub-regions: core (necrosis + enhancing) and edema.",
+  
+  "architecture": {
+    "stage_1": "Local Modality Model (SimpleUNet, in_channels=3) - Client-specific, NOT aggregated",
+    "stage_2": "Global Classifier (Res18_Classifier, num_classes=2) - Shared across clients, aggregated via FedAvg",
+    "data_flow": "Input → Local Modality Model → Modality Features → Global UNet → Multiclass Prediction (core, edema)",
+    "loss_function": "MultiLabelFocalLoss for multiclass tumor segmentation"
+  },
+
+  "task": {
+    "type": "multiclass",
+    "num_classes": 2,
+    "classes": {
+      "core": {
+        "composition": ["necrosis", "enhancing"],
+        "description": "Tumor core combining necrotic and enhancing regions"
+      },
+      "edema": {
+        "composition": ["edema"],
+        "description": "Peritumoral edema region"
+      }
+    }
+  },
+
+  "clients": {
+    "client_ids": [4, 6, 13, 20],
+    "client_4": {
+      "modalities": ["flair"],
+      "num_modalities": 1,
+      "description": "Single modality (flair only), replicated to 3 channels"
+    },
+    "client_6": {
+      "modalities": ["flair", "t1ce"],
+      "num_modalities": 2,
+      "description": "Two modalities (flair + t1ce), second channel duplicated"
+    },
+    "client_13": {
+      "modalities": ["t1ce", "t2"],
+      "num_modalities": 2,
+      "description": "Two modalities (t1ce + t2), second channel duplicated"
+    },
+    "client_20": {
+      "modalities": ["flair", "t2"],
+      "num_modalities": 2,
+      "description": "Two modalities (flair + t2), second channel duplicated"
+    }
+  },
+
+  "training_configuration": {
+    "num_rounds": 100,
+    "method": "FedAvg",
+    "epochs_per_client_per_round": 5,
+    "batch_size": 128,
+    "img_size": [224, 224],
+    "num_workers": 4,
+    "starting_lr": 0.001,
+    "optimizer": "Adam",
+    "weight_decay": 1e-5,
+    "patience": 20,
+    "temperature": 0.07,
+    "gpu": 0,
+    "random_seed": 42,
+    "checkpoint_interval": 5,
+    "checkpoint_retention": "Keeps last 2 checkpoints (removes checkpoints from 10 rounds ago)"
+  },
+
+  "data": {
+    "csv_path": "/home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv",
+    "dataset": "BraTS 2020",
+    "task": "multiclass",
+    "splits": ["train", "val", "test"],
+    "modalities_available": ["flair", "t1ce", "t2"],
+    "data_augmentation": {
+      "train": ["RandomResizedCrop", "RandomHorizontalFlip", "RandomRotation(90)", "RandomAffine(translate=0.1)"],
+      "val_test": ["CenterCrop"]
+    }
+  },
+
+  "model_save_paths": {
+    "base_directory": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/",
+    "client_subdirectory": "20_13_6_4_/",
+    "note": "The client_subdirectory is automatically created by concatenating client IDs in reverse order: 20_13_6_4_ for clients [4,6,13,20]",
+    
+    "global_unet_checkpoints": {
+      "pattern": "{base}20_13_6_4_/_unet_round_{round}_client_global.pth",
+      "description": "Saved every 5 rounds (round 5, 10, 15, ...). Note: filename starts with underscore",
+      "example": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_unet_round_5_client_global.pth"
+    },
+    
+    "local_modality_checkpoints": {
+      "pattern": "{base}20_13_6_4_/_modality_round_{round}_client_{client_id}.pth",
+      "description": "Client-specific modality models saved every 5 rounds. Note: filename starts with underscore",
+      "examples": [
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_modality_round_5_client_4.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_modality_round_5_client_6.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_modality_round_5_client_13.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_modality_round_5_client_20.pth"
+      ]
+    },
+    
+    "best_local_models": {
+      "unet_pattern": "{base}20_13_6_4_/_unet_client_{client_id}.pth",
+      "modality_pattern": "{base}20_13_6_4_/_modality_client_{client_id}.pth",
+      "description": "Best performing models per client (saved when validation improves on each client). Note: filename starts with underscore",
+      "examples": [
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_unet_client_4.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_unet_client_6.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_unet_client_13.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_unet_client_20.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_modality_client_4.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_modality_client_6.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_modality_client_13.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/_modality_client_20.pth"
+      ]
+    }
+  },
+
+  "checkpoint_loading": {
+    "resume_from_checkpoint": "Use --checkpoint {round_number} to resume",
+    "example": "--checkpoint 15 loads models from round 15",
+    "loads": [
+      "Global UNet from: _unet_round_{checkpoint}_client_global.pth",
+      "All local modality models from: _modality_round_{checkpoint}_client_{id}.pth"
+    ]
+  },
+
+  "aggregation_strategy": {
+    "global_unet": {
+      "method": "FedAvg (Federated Averaging)",
+      "weights": "Proportional to number of training samples per client",
+      "aggregated": true
+    },
+    "local_modality_models": {
+      "method": "None - Models remain client-specific",
+      "weights": "N/A",
+      "aggregated": false,
+      "rationale": "Personalized to each client's unique modality configuration"
+    }
+  },
+
+  "training_workflow": {
+    "per_round": [
+      "1. Each client receives a copy of the global UNet",
+      "2. Each client uses its own persistent local modality model",
+      "3. Both models trained together for 5 epochs with separate optimizers",
+      "4. Gradients backpropagate through both models (end-to-end)",
+      "5. Local modality model weights updated but NOT shared",
+      "6. Client UNet copies sent to server for aggregation",
+      "7. Server aggregates UNet weights using FedAvg",
+      "8. Updated global UNet distributed back to clients"
+    ],
+    "checkpoint_saving": [
+      "Every 5 rounds: Save global UNet and all local modality models",
+      "Auto-cleanup: Remove checkpoints from 10 rounds ago"
+    ]
+  },
+
+  "optimization": {
+    "unet_optimizer": {
+      "type": "Adam",
+      "lr": 0.001,
+      "weight_decay": 1e-5,
+      "parameters": "Global UNet classifier parameters"
+    },
+    "modality_optimizer": {
+      "type": "Adam", 
+      "lr": 0.001,
+      "weight_decay": 1e-5,
+      "parameters": "Local modality model parameters"
+    }
+  },
+
+  "evaluation": {
+    "metrics": ["Multiclass Accuracy", "Per-class Accuracy", "Hard Accuracy (Exact Match)"],
+    "validation": "Each client validates on its own validation set",
+    "global_validation": "Average validation accuracy across all clients",
+    "output_format": "Binary predictions for each class (core, edema)"
+  },
+
+  "key_features": [
+    "Heterogeneous modality support: Each client can have different imaging modalities",
+    "Two-stage architecture: Local feature extraction + Global classification",
+    "Personalized modality processing: Client-specific modality models not shared",
+    "Federated UNet: Shared classifier benefits from aggregated knowledge",
+    "End-to-end training: Gradients flow through both models",
+    "Privacy-preserving: Modality model weights never leave clients",
+    "Checkpoint recovery: Resume from any 5-round checkpoint",
+    "Multiclass classification: Simultaneous prediction of tumor core and edema"
+  ],
+
+  "advantages_over_binary": [
+    "Finer-grained tumor characterization with 2 sub-regions",
+    "Better clinical utility by distinguishing core and edema",
+    "More challenging task requiring stronger feature representations",
+    "Useful for treatment planning and prognosis assessment"
+  ],
+
+  "command_to_run": "python train_federated_cnet_2nd.py --method FedAvg --csv_path /home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv --clients \"[4,6,13,20]\" --num_rounds 100 --img_size \"[224]\" --batch_size 128 --num_workers 4 --temperature 0.07 --patience 20 --starting_lr 1e-3 --gpu 0 --save_dir /mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/",
+
+  "resume_command": "python train_federated_cnet_2nd.py --method FedAvg --csv_path /home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv --clients \"[4,6,13,20]\" --num_rounds 100 --img_size \"[224]\" --batch_size 128 --num_workers 4 --temperature 0.07 --patience 20 --starting_lr 1e-3 --gpu 0 --save_dir /mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/ --checkpoint 15",
+
+  "differences_from_exp_1": {
+    "task": "Multiclass (2 classes) vs Binary (1 class)",
+    "num_classes": "2 (core, edema) vs 1",
+    "loss_function": "MultiLabelFocalLoss vs BCEWithLogitsLoss with IC weights",
+    "save_directory": "/mnt/.../cnet_multi_personalization/exp_1/ vs /mnt/.../cnet_binary_personalization/exp_1/",
+    "evaluation_metrics": "Per-class accuracy, hard accuracy vs Binary accuracy, ROC-AUC",
+    "clinical_relevance": "Tumor sub-region identification vs Overall tumor presence",
+    "note": "Same batch_size (128) and num_rounds (100) as exp_1"
+  },
+
+  "script_file": "/home/Tarun/weak_fed/personalized_models/train_federated_cnet_2nd.py",
+  
+  "related_experiments": {
+    "exp_1": {
+      "file": "train_federated_cnet_2nd_binary.py",
+      "task": "binary",
+      "description": "Binary tumor classification with same architecture"
+    }
+  },
+
+  "notes": [
+    "This experiment uses the same two-stage personalized federated learning architecture as exp_1 (binary)",
+    "The main difference is the task: multiclass classification (2 classes) instead of binary classification (1 class)",
+    "Uses same batch size (128) and number of rounds (100) as exp_1",
+    "Uses MultiLabelFocalLoss which is better suited for imbalanced multiclass problems",
+    "Client modality configurations are identical to exp_1, embedded in code config dict",
+    "Save directory: /mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/"
+  ]
+},
+
+{
+  "experiment_name": "aggnet_binary_personalization_exp_3",
+  "experiment_type": "Federated Aggregation Network with Client-Specific Pretrained Models",
+  "description": "Three-stage federated learning architecture that builds upon pretrained binary and multiclass personalized models from exp_1 and exp_2. Each client has: (1) a personalized local modality model (SimpleUNet) for processing images, (2) uses frozen pretrained binary and multiclass classifiers from previous experiments, and (3) trains a shared global scoring/aggregation network (Res_Scoring) that is aggregated via FedAvg. This experiment focuses on learning an optimal scoring/aggregation strategy using knowledge from both pretrained binary and multiclass models.",
+  
+  "architecture": {
+    "stage_1": "Local Modality Model (SimpleUNet, in_channels=3) - Client-specific, trained but NOT aggregated",
+    "stage_2_frozen": "Pretrained Binary & Multiclass Classifiers (Res18_Classifier) - Client-specific, frozen, loaded from exp_1 and exp_2",
+    "stage_3": "Global Scoring/Aggregation Network (Res_Scoring) - Shared across clients, aggregated via FedAvg",
+    "data_flow": "Input → Local Modality Model → Modality Features → [Pretrained Binary Classifier + Pretrained Multi Classifier] → Scoring Network → Final Prediction",
+    "loss_function": "Custom weighted loss combining multiple objectives with loss_weight [1.0, 1.0, 1.0, 1.0, 5.0]"
+  },
+
+  "task": {
+    "type": "binary",
+    "description": "Binary tumor classification using aggregated predictions from frozen pretrained models"
+  },
+
+  "clients": {
+    "client_ids": [4, 6, 13, 20],
+    "client_4": {
+      "modalities": ["flair"],
+      "num_modalities": 1,
+      "pretrained_models_loaded": ["binary_classifier", "binary_modality", "multiclass_classifier", "multiclass_modality"]
+    },
+    "client_6": {
+      "modalities": ["flair", "t1ce"],
+      "num_modalities": 2,
+      "pretrained_models_loaded": ["binary_classifier", "binary_modality", "multiclass_classifier", "multiclass_modality"]
+    },
+    "client_13": {
+      "modalities": ["t1ce", "t2"],
+      "num_modalities": 2,
+      "pretrained_models_loaded": ["binary_classifier", "binary_modality", "multiclass_classifier", "multiclass_modality"]
+    },
+    "client_20": {
+      "modalities": ["flair", "t2"],
+      "num_modalities": 2,
+      "pretrained_models_loaded": ["binary_classifier", "binary_modality", "multiclass_classifier", "multiclass_modality"]
+    }
+  },
+
+  "pretrained_dependencies": {
+    "requires": [
+      "exp_1: Binary personalized classifiers and modality models",
+      "exp_2: Multiclass personalized classifiers and modality models"
+    ],
+    "pretrained_paths": {
+      "bin_pretrained_dir": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/",
+      "bin_modality_pretrained_dir": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/",
+      "multi_pretrained_dir": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/",
+      "multi_modality_pretrained_dir": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/"
+    },
+    "expected_files_per_client": [
+      "_unet_client_{client_id}.pth (from binary)",
+      "_modality_client_{client_id}.pth (from binary)",
+      "_unet_client_{client_id}.pth (from multiclass)",
+      "_modality_client_{client_id}.pth (from multiclass)"
+    ]
+  },
+
+  "training_configuration": {
+    "num_rounds": 100,
+    "method": "FedAvg",
+    "epochs_per_client_per_round": 5,
+    "batch_size": 128,
+    "img_size": [224, 224],
+    "num_workers": 4,
+    "starting_lr": 0.001,
+    "aggregation_network_lr": 0.0005,
+    "optimizer": "Adam",
+    "weight_decay": 1e-5,
+    "patience": 20,
+    "temperature": 0.07,
+    "gpu": 0,
+    "random_seed": 42,
+    "checkpoint_interval": 5,
+    "checkpoint_retention": "Keeps last 2 checkpoints (removes checkpoints from 10 rounds ago)"
+  },
+
+  "data": {
+    "csv_path": "/home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv",
+    "dataset": "BraTS 2020",
+    "task": "binary",
+    "splits": ["train", "val", "test"],
+    "data_augmentation": {
+      "train": ["RandomResizedCrop", "RandomHorizontalFlip", "RandomRotation(90)", "RandomAffine(translate=0.1)"],
+      "val_test": ["CenterCrop"]
+    }
+  },
+
+  "model_save_paths": {
+    "base_directory": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_binary_personalization/exp_1/",
+    "client_subdirectory": "20_13_6_4_/",
+    "note": "The client_subdirectory is automatically created by concatenating client IDs in reverse order: 20_13_6_4_ for clients [4,6,13,20]",
+    
+    "global_scoring_checkpoints": {
+      "pattern": "{base}20_13_6_4_/_scoring_round_{round}_client_global.pth",
+      "description": "Global scoring/aggregation network saved every 5 rounds (round 5, 10, 15, ...). Note: filename starts with underscore",
+      "example": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_binary_personalization/exp_1/20_13_6_4_/_scoring_round_5_client_global.pth"
+    },
+    
+    "local_modality_checkpoints": {
+      "pattern": "{base}20_13_6_4_/_modality_round_{round}_client_{client_id}.pth",
+      "description": "Client-specific modality models saved every 5 rounds. Note: filename starts with underscore",
+      "examples": [
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_binary_personalization/exp_1/20_13_6_4_/_modality_round_5_client_4.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_binary_personalization/exp_1/20_13_6_4_/_modality_round_5_client_6.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_binary_personalization/exp_1/20_13_6_4_/_modality_round_5_client_13.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_binary_personalization/exp_1/20_13_6_4_/_modality_round_5_client_20.pth"
+      ]
+    },
+    
+    "best_local_models": {
+      "scoring_pattern": "{base}20_13_6_4_/_scoring_client_{client_id}.pth",
+      "modality_pattern": "{base}20_13_6_4_/_modality_client_{client_id}.pth",
+      "description": "Best performing scoring and modality models per client (saved when validation loss improves). Note: filename starts with underscore",
+      "examples": [
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/_scoring_client_4.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/_scoring_client_6.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/_scoring_client_13.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/_scoring_client_20.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/_modality_client_4.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/_modality_client_6.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/_modality_client_13.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/_modality_client_20.pth"
+      ]
+    }
+  },
+
+  "aggregation_strategy": {
+    "global_scoring_network": {
+      "method": "FedAvg (Federated Averaging)",
+      "weights": "Proportional to number of training samples per client",
+      "aggregated": true,
+      "description": "Res_Scoring network that learns to aggregate predictions from pretrained models"
+    },
+    "local_modality_models": {
+      "method": "None - Models remain client-specific",
+      "weights": "N/A",
+      "aggregated": false,
+      "rationale": "Personalized to each client's unique modality configuration"
+    },
+    "pretrained_classifiers": {
+      "method": "Not trained - Frozen",
+      "aggregated": false,
+      "rationale": "Client-specific pretrained models from exp_1 and exp_2 are loaded and frozen"
+    }
+  },
+
+  "training_workflow": {
+    "initialization": [
+      "1. Load client-specific pretrained binary classifiers and modality models from exp_1",
+      "2. Load client-specific pretrained multiclass classifiers and modality models from exp_2",
+      "3. Freeze all pretrained models (no gradient updates)",
+      "4. Initialize global scoring network (Res_Scoring) randomly",
+      "5. Initialize client-specific local modality models for this experiment"
+    ],
+    "per_round": [
+      "1. Each client receives a copy of the global scoring network",
+      "2. Each client uses its own persistent local modality model",
+      "3. Each client loads its frozen pretrained binary and multiclass models",
+      "4. Forward pass: Image → Local Modality → Pretrained Models → Scoring Network → Prediction",
+      "5. Both scoring network and local modality model are trained together (5 epochs)",
+      "6. Pretrained models remain frozen (no gradient updates)",
+      "7. Local modality model weights updated but NOT shared",
+      "8. Client scoring network copies sent to server for aggregation",
+      "9. Server aggregates scoring network weights using FedAvg",
+      "10. Updated global scoring network distributed back to clients"
+    ],
+    "checkpoint_saving": [
+      "Every 5 rounds: Save global scoring network and all local modality models",
+      "On improvement: Save best client-specific scoring and modality models",
+      "Auto-cleanup: Remove checkpoints from 10 rounds ago"
+    ]
+  },
+
+  "optimization": {
+    "scoring_optimizer": {
+      "type": "Adam",
+      "lr": 0.0005,
+      "weight_decay": 1e-5,
+      "parameters": "Global scoring network parameters"
+    },
+    "modality_optimizer": {
+      "type": "Adam", 
+      "lr": 0.0005,
+      "weight_decay": 1e-5,
+      "parameters": "Local modality model parameters"
+    },
+    "frozen_models": {
+      "binary_classifier": "No optimizer - frozen",
+      "binary_modality": "No optimizer - frozen",
+      "multiclass_classifier": "No optimizer - frozen",
+      "multiclass_modality": "No optimizer - frozen"
+    }
+  },
+
+  "evaluation": {
+    "metrics": ["Binary Loss (validation loss on scoring predictions)"],
+    "validation": "Each client validates on its own validation set using frozen pretrained models and trainable scoring network",
+    "global_validation": "Average validation loss across all clients"
+  },
+
+  "key_features": [
+    "Three-stage architecture: Local modality processing + Frozen pretrained classifiers + Trainable scoring/aggregation",
+    "Transfer learning: Leverages knowledge from pretrained binary and multiclass models",
+    "Heterogeneous modality support: Each client can have different imaging modalities",
+    "Client-specific pretrained models: Each client loads its own pretrained classifiers",
+    "Personalized modality processing: Client-specific modality models not shared",
+    "Federated scoring network: Shared aggregation network benefits from aggregated knowledge",
+    "Frozen pretrained models: Preserves learned representations from exp_1 and exp_2",
+    "Privacy-preserving: Local modality weights and pretrained model weights never leave clients",
+    "Checkpoint recovery: Resume from any 5-round checkpoint",
+    "Ensemble learning: Combines predictions from multiple pretrained models"
+  ],
+
+  "advantages": [
+    "Leverages knowledge from both binary and multiclass pretrained models",
+    "Learns optimal aggregation/scoring strategy on top of frozen features",
+    "Faster convergence due to pretrained feature extractors",
+    "Reduces risk of catastrophic forgetting by freezing pretrained models",
+    "Client-specific pretrained models maintain personalization",
+    "Global scoring network learns cross-client patterns"
+  ],
+
+  "command_to_run": "python train_federated_cnet_erd_binaryagg_net_client_specific_pretrained.py --clients \"[4,6,13,20]\" --method FedAvg --csv_path /home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv --num_rounds 100 --img_size \"[224]\" --batch_size 128 --num_workers 4 --temperature 0.07 --patience 20 --starting_lr 1e-3 --gpu 0 --task \"binary\" --bin_pretrained_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/\" --bin_modality_pretrained_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/\" --multi_pretrained_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/\" --multi_modality_pretrained_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/\" --save_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_binary_personalization/exp_1/\"",
+
+  "script_file": "/home/Tarun/weak_fed/personalized_models/train_federated_cnet_erd_binaryagg_net_client_specific_pretrained.py",
+  
+  "related_experiments": {
+    "exp_1": {
+      "file": "train_federated_cnet_2nd_binary.py",
+      "task": "binary",
+      "description": "Binary tumor classification - provides pretrained binary classifiers and modality models"
+    },
+    "exp_2": {
+      "file": "train_federated_cnet_2nd.py",
+      "task": "multiclass",
+      "description": "Multiclass tumor classification - provides pretrained multiclass classifiers and modality models"
+    }
+  },
+
+  "notes": [
+    "This experiment REQUIRES completion of exp_1 and exp_2 first to obtain pretrained models",
+    "Each client loads 4 pretrained models: binary classifier, binary modality, multiclass classifier, multiclass modality",
+    "All pretrained models are frozen during training (requires_grad=False)",
+    "Only the scoring network (Res_Scoring) and local modality models are trainable",
+    "Uses lower learning rate (0.0005) for fine-tuning compared to exp_1/exp_2 (0.001)",
+    "Validation metric is loss (not accuracy) since it's optimizing the aggregation strategy",
+    "Client modality configurations are identical to exp_1 and exp_2",
+    "Save directory: /mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/",
+    "The scoring network learns to optimally combine predictions from frozen binary and multiclass models"
+  ]
+},
+
+{
+  "experiment_name": "aggnet_multiclass_personalization_exp_4",
+  "experiment_type": "Federated Aggregation Network with Client-Specific Pretrained Models (Multiclass Task) - Optimized",
+  "description": "Three-stage federated learning architecture that builds upon pretrained binary and multiclass personalized models from exp_1 and exp_2. Each client has: (1) a personalized local modality model (SimpleUNet) for processing images, (2) uses frozen pretrained binary and multiclass classifiers from previous experiments, and (3) trains a shared global scoring/aggregation network (Res_Scoring) that is aggregated via FedAvg. This experiment focuses on multiclass tumor segmentation (core and edema) using an optimized version where pretrained models are loaded once globally instead of per-client to improve memory efficiency.",
+  
+  "architecture": {
+    "stage_1": "Local Modality Model (SimpleUNet, in_channels=3) - Client-specific, trained but NOT aggregated",
+    "stage_2_frozen": "Pretrained Binary & Multiclass Classifiers (Res18_Classifier) + Binary Score Model (Res_Scoring) - Client-specific, frozen, loaded from exp_1, exp_2, and exp_3",
+    "stage_3": "Global Scoring/Aggregation Network (Res_Scoring) - Shared across clients, aggregated via FedAvg",
+    "data_flow": "Input → Local Modality Model → Modality Features → [Pretrained Binary Classifier + Pretrained Multi Classifier + Pretrained Binary Score Model] → Scoring Network → Final Multiclass Prediction",
+    "loss_function": "Custom weighted loss combining SimMaxLoss, SimMinLoss, and AggrementLoss with loss_weight [1.0, 1.0, 1.0, 1.0, 5.0]"
+  },
+
+  "task": {
+    "type": "multiclass",
+    "num_classes": 2,
+    "classes": {
+      "core": {
+        "composition": ["necrosis", "enhancing"],
+        "description": "Tumor core combining necrotic and enhancing regions"
+      },
+      "edema": {
+        "composition": ["edema"],
+        "description": "Peritumoral edema region"
+      }
+    },
+    "description": "Multiclass tumor segmentation using aggregated predictions from frozen client-specific pretrained models"
+  },
+
+  "clients": {
+    "client_ids": [4, 6, 13, 20],
+    "client_4": {
+      "modalities": ["flair"],
+      "num_modalities": 1,
+      "pretrained_models_loaded": ["binary_classifier", "binary_modality", "multiclass_classifier", "multiclass_modality", "binary_score_model", "binary_score_modality"]
+    },
+    "client_6": {
+      "modalities": ["flair", "t1ce"],
+      "num_modalities": 2,
+      "pretrained_models_loaded": ["binary_classifier", "binary_modality", "multiclass_classifier", "multiclass_modality", "binary_score_model", "binary_score_modality"]
+    },
+    "client_13": {
+      "modalities": ["t1ce", "t2"],
+      "num_modalities": 2,
+      "pretrained_models_loaded": ["binary_classifier", "binary_modality", "multiclass_classifier", "multiclass_modality", "binary_score_model", "binary_score_modality"]
+    },
+    "client_20": {
+      "modalities": ["flair", "t2"],
+      "num_modalities": 2,
+      "pretrained_models_loaded": ["binary_classifier", "binary_modality", "multiclass_classifier", "multiclass_modality", "binary_score_model", "binary_score_modality"]
+    }
+  },
+
+  "pretrained_dependencies": {
+    "requires": [
+      "exp_1: Binary personalized classifiers and modality models",
+      "exp_2: Multiclass personalized classifiers and modality models",
+      "exp_3: Binary score models (aggregation network trained with binary task)"
+    ],
+    "pretrained_paths": {
+      "bin_pretrained_dir": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/",
+      "bin_modality_pretrained_dir": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/",
+      "multi_pretrained_dir": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/",
+      "multi_modality_pretrained_dir": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/",
+      "bin_score_model_pretrained_dir": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/",
+      "bin_score_modality_pretrained_dir": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/",
+      "pretrained_checkpoint_round": 100
+    },
+    "checkpoint_pattern_per_client": {
+      "binary_classifier": "_unet_round_100_client_global.pth",
+      "binary_modality": "_modality_round_100_client_{client_id}.pth",
+      "multiclass_classifier": "_unet_round_100_client_global.pth",
+      "multiclass_modality": "_modality_round_100_client_{client_id}.pth",
+      "binary_score_model": "_scoring_round_100_client_global.pth",
+      "binary_score_modality": "_modality_round_100_client_{client_id}.pth"
+    },
+    "note": "Uses round 100 checkpoints from exp_1, exp_2, and exp_3 as pretrained models"
+  },
+
+  "training_configuration": {
+    "num_rounds": 100,
+    "method": "FedAvg",
+    "epochs_per_client_per_round": 5,
+    "batch_size": 128,
+    "img_size": [224, 224],
+    "num_workers": 4,
+    "starting_lr": 0.001,
+    "aggregation_network_lr": 0.0005,
+    "optimizer": "Adam",
+    "weight_decay": 1e-5,
+    "patience": 20,
+    "temperature": 0.07,
+    "gpu": 0,
+    "random_seed": 42,
+    "checkpoint_interval": 5,
+    "checkpoint_retention": "Keeps last 2 checkpoints (removes checkpoints from 10 rounds ago)"
+  },
+
+  "data": {
+    "csv_path": "/home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv",
+    "dataset": "BraTS 2020",
+    "task": "multiclass",
+    "splits": ["train", "val", "test"],
+    "data_augmentation": {
+      "train": ["RandomResizedCrop", "RandomHorizontalFlip", "RandomRotation(90)", "RandomAffine(translate=0.1)"],
+      "val_test": ["CenterCrop"]
+    }
+  },
+
+  "model_save_paths": {
+    "base_directory": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_multi_personalization/exp_1/",
+    "client_subdirectory": "20_13_6_4_/",
+    "note": "The client_subdirectory is automatically created by concatenating client IDs in reverse order: 20_13_6_4_ for clients [4,6,13,20]",
+    
+    "global_scoring_checkpoints": {
+      "pattern": "{base}20_13_6_4_/_scoring_round_{round}_client_global.pth",
+      "description": "Global scoring/aggregation network saved every 5 rounds (round 5, 10, 15, ...). Note: filename starts with underscore",
+      "example": "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_multi_personalization/exp_1/20_13_6_4_/_scoring_round_5_client_global.pth"
+    },
+    
+    "local_modality_checkpoints": {
+      "pattern": "{base}20_13_6_4_/_modality_round_{round}_client_{client_id}.pth",
+      "description": "Client-specific modality models saved every 5 rounds. Note: filename starts with underscore",
+      "examples": [
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_multi_personalization/exp_1/20_13_6_4_/_modality_round_5_client_4.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_multi_personalization/exp_1/20_13_6_4_/_modality_round_5_client_6.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_multi_personalization/exp_1/20_13_6_4_/_modality_round_5_client_13.pth",
+        "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_multi_personalization/exp_1/20_13_6_4_/_modality_round_5_client_20.pth"
+      ]
+    }
+  },
+
+  "aggregation_strategy": {
+    "global_scoring_network": {
+      "method": "FedAvg (Federated Averaging)",
+      "weights": "Proportional to number of training samples per client",
+      "aggregated": true,
+      "description": "Res_Scoring network that learns to aggregate predictions from pretrained models for multiclass task"
+    },
+    "local_modality_models": {
+      "method": "None - Models remain client-specific",
+      "weights": "N/A",
+      "aggregated": false,
+      "rationale": "Personalized to each client's unique modality configuration"
+    },
+    "pretrained_classifiers": {
+      "method": "Not trained - Frozen",
+      "aggregated": false,
+      "rationale": "Client-specific pretrained models from exp_1, exp_2, and exp_3 are loaded and frozen"
+    }
+  },
+
+  "training_workflow": {
+    "initialization": [
+      "1. Load client-specific pretrained binary classifiers and modality models from exp_1 (round 100)",
+      "2. Load client-specific pretrained multiclass classifiers and modality models from exp_2 (round 100)",
+      "3. Load client-specific pretrained binary score models and modality models from exp_3 (round 100)",
+      "4. Freeze all pretrained models (no gradient updates)",
+      "5. Initialize global scoring network (Res_Scoring) randomly",
+      "6. Initialize client-specific local modality models for this experiment"
+    ],
+    "per_round": [
+      "1. Each client receives a copy of the global scoring network",
+      "2. Each client uses its own persistent local modality model",
+      "3. Each client loads its frozen pretrained binary, multiclass, and binary score models",
+      "4. Forward pass: Image → Local Modality → Pretrained Models → Scoring Network → Multiclass Prediction",
+      "5. Both scoring network and local modality model are trained together (5 epochs)",
+      "6. Pretrained models remain frozen (no gradient updates)",
+      "7. Local modality model weights updated but NOT shared",
+      "8. Client scoring network copies sent to server for aggregation",
+      "9. Server aggregates scoring network weights using FedAvg",
+      "10. Updated global scoring network distributed back to clients"
+    ],
+    "checkpoint_saving": [
+      "Every 5 rounds: Save global scoring network and all local modality models",
+      "Auto-cleanup: Remove checkpoints from 10 rounds ago"
+    ]
+  },
+
+  "optimization": {
+    "scoring_optimizer": {
+      "type": "Adam",
+      "lr": 0.0005,
+      "weight_decay": 1e-5,
+      "parameters": "Global scoring network parameters"
+    },
+    "modality_optimizer": {
+      "type": "Adam", 
+      "lr": 0.0005,
+      "weight_decay": 1e-5,
+      "parameters": "Local modality model parameters"
+    },
+    "frozen_models": {
+      "binary_classifier": "No optimizer - frozen (from exp_1)",
+      "binary_modality": "No optimizer - frozen (from exp_1)",
+      "multiclass_classifier": "No optimizer - frozen (from exp_2)",
+      "multiclass_modality": "No optimizer - frozen (from exp_2)",
+      "binary_score_model": "No optimizer - frozen (from exp_3)",
+      "binary_score_modality": "No optimizer - frozen (from exp_3)"
+    }
+  },
+
+  "loss_components": {
+    "SimMax_Foreground_intra": {
+      "weight": 1.0,
+      "description": "Maximizes similarity within foreground class samples"
+    },
+    "SimMax_background_intra": {
+      "weight": 1.0,
+      "description": "Maximizes similarity within background class samples"
+    },
+    "SimMin_intra_foreground_background": {
+      "weight": 1.0,
+      "description": "Minimizes similarity between foreground and background within same image"
+    },
+    "SimMin_inter_foreground": {
+      "weight": 1.0,
+      "description": "Minimizes similarity across different foreground samples (multiclass only)"
+    },
+    "Aggrement_loss": {
+      "weight": 5.0,
+      "description": "Agreement loss between binary score map and multiclass score map (multiclass only)"
+    }
+  },
+
+  "evaluation": {
+    "metrics": ["Validation Loss (weighted combination of all loss components)"],
+    "validation": "Each client validates on its own validation set using frozen pretrained models and trainable scoring network",
+    "global_validation": "Average validation loss across all clients"
+  },
+
+  "key_features": [
+    "Three-stage architecture: Local modality processing + Frozen pretrained classifiers + Trainable scoring/aggregation",
+    "Transfer learning: Leverages knowledge from pretrained binary, multiclass, and binary score models",
+    "Heterogeneous modality support: Each client can have different imaging modalities",
+    "Client-specific pretrained models: Each client loads its own pretrained classifiers (6 models per client)",
+    "Personalized modality processing: Client-specific modality models not shared",
+    "Federated scoring network: Shared aggregation network benefits from aggregated knowledge",
+    "Frozen pretrained models: Preserves learned representations from exp_1, exp_2, and exp_3",
+    "Privacy-preserving: Local modality weights and pretrained model weights never leave clients",
+    "Checkpoint recovery: Resume from any 5-round checkpoint",
+    "Ensemble learning: Combines predictions from multiple pretrained models",
+    "Memory optimized: Loads pretrained models once globally then distributes to clients",
+    "Multiclass segmentation: Produces predictions for tumor core and edema simultaneously"
+  ],
+
+  "advantages": [
+    "Leverages knowledge from binary, multiclass, and binary score pretrained models",
+    "Learns optimal aggregation/scoring strategy on top of frozen features",
+    "Faster convergence due to pretrained feature extractors",
+    "Reduces risk of catastrophic forgetting by freezing pretrained models",
+    "Client-specific pretrained models maintain personalization",
+    "Global scoring network learns cross-client patterns",
+    "Memory efficient: Loads models once globally instead of per-client",
+    "Multiclass task provides finer-grained tumor characterization"
+  ],
+
+  "optimizations": {
+    "memory_efficiency": "Pretrained models loaded once globally and passed to clients instead of loading per-client",
+    "model_reuse": "Uses pretrained models from 3 previous experiments (exp_1, exp_2, exp_3)",
+    "transfer_learning": "Frozen pretrained models provide strong feature representations"
+  },
+
+  "command_to_run": "python train_federated_cnet_erd_binaryagg_net_client_specific_pretrained_optimized.py --clients \"[4,6,13,20]\" --method FedAvg --csv_path /home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv --num_rounds 100 --img_size \"[224]\" --batch_size 128 --num_workers 4 --temperature 0.07 --patience 20 --starting_lr 1e-3 --gpu 0 --task \"multiclass\" --bin_pretrained_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/\" --bin_modality_pretrained_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/\" --multi_pretrained_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/\" --multi_modality_pretrained_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/\" --bin_score_model_pretrained_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/\" --bin_score_modality_pretrained_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/\" --save_dir \"/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_multi_personalization/exp_1/\"",
+
+  "script_file": "/home/Tarun/weak_fed/personalized_models/train_federated_cnet_erd_binaryagg_net_client_specific_pretrained_optimized.py",
+  
+  "related_experiments": {
+    "exp_1": {
+      "file": "train_federated_cnet_2nd_binary.py",
+      "task": "binary",
+      "description": "Binary tumor classification - provides pretrained binary classifiers and modality models"
+    },
+    "exp_2": {
+      "file": "train_federated_cnet_2nd.py",
+      "task": "multiclass",
+      "description": "Multiclass tumor classification - provides pretrained multiclass classifiers and modality models"
+    },
+    "exp_3": {
+      "file": "train_federated_cnet_erd_binaryagg_net_client_specific_pretrained.py",
+      "task": "binary",
+      "description": "Binary aggregation network - provides pretrained binary score models and modality models"
+    }
+  },
+
+  "notes": [
+    "This experiment REQUIRES completion of exp_1, exp_2, and exp_3 first to obtain pretrained models",
+    "Each client loads 6 pretrained models: binary classifier, binary modality, multiclass classifier, multiclass modality, binary score model, binary score modality",
+    "All pretrained models are frozen during training (requires_grad=False)",
+    "Only the scoring network (Res_Scoring) and local modality models are trainable",
+    "Uses lower learning rate (0.0005) for fine-tuning compared to exp_1/exp_2 (0.001)",
+    "Validation metric is loss (not accuracy) since it's optimizing the aggregation strategy",
+    "Client modality configurations are identical to exp_1, exp_2, and exp_3",
+    "Save directory: /mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_multi_personalization/exp_1/",
+    "The scoring network learns to optimally combine predictions from frozen binary, multiclass, and binary score models for multiclass segmentation",
+    "OPTIMIZED VERSION: Loads pretrained models once globally and passes them to clients for better memory efficiency",
+    "Uses round 100 checkpoints from all prerequisite experiments",
+    "Applies 5 different loss components with weighted combination for comprehensive training",
+    "Produces final predictions for tumor core and edema classes"
+  ]
+}
+
+
+
+{
+    "evaluation": "python train_federated_agg_net_eval.py\
+  --clients "[4,6,13,20]" \
+  --method FedAvg --csv_path /home/Tarun/weak_fed/dataloders/all_data_cleaned_with_splits.csv \
+  --num_rounds 100 --img_size "[224]" --batch_size 128 --num_workers 4 --temperature 0.07 --patience 20 --starting_lr 1e-3 --gpu 0 \
+  --task "multiclass" \
+  --bin_pretrained_dir "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/" \
+  --bin_modality_pretrained_dir "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_binary_personalization/exp_1/20_13_6_4_/" \
+  --multi_pretrained_dir "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/" \
+  --multi_modality_pretrained_dir "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/cnet_multi_personalization/exp_1/20_13_6_4_/" \
+  --bin_score_pretrained_dir "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/" \
+  --bin_score_modality_pretrained_dir "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/vivek_cnet_agg_net_multi/20_13_6_4_/" \
+  --multi_score_pretrained_dir "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_multi_personalization/exp_1/20_13_6_4_/" \
+  --multi_score_modality_pretrained_dir "/mnt/d1bdf387-8fd2-4f57-8c8a-eba9ef0baff6/tarun/fets_weakly_federated/model_weights/fedavg/aggnet_multi_personalization/exp_1/20_13_6_4_/"
+}
+
+Results:[Core Dice: 0.611
+Core IoU: 0.581
+Core HD95: 89.221
+Edema Dice: 0.515
+Edema IoU: 0.464
+Edema HD95: 92.096]
